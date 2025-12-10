@@ -1,0 +1,29 @@
+# Render Build Configuration
+# This file configures how Render builds and runs the backend
+
+services:
+  - type: web
+    name: mms-backend
+    runtime: node
+    region: frankfurt  # EU region
+    plan: free
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mms-database
+          property: connectionString
+      - key: FRONTEND_URL
+        sync: false  # Set manually after frontend deployment
+    autoDeploy: true
+
+databases:
+  - name: mms-database
+    databaseName: mms
+    plan: free
+    region: frankfurt

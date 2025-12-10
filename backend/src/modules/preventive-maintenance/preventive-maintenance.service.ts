@@ -149,7 +149,7 @@ export class PreventiveMaintenanceService {
             },
         });
 
-        const generatedWorkOrders = [];
+        const generatedWorkOrders: Awaited<ReturnType<typeof this.prisma.workOrder.create>>[] = [];
 
         for (const pm of duePMs) {
             // Create work order from PM

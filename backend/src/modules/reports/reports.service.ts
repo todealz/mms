@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import { Response } from 'express';
+import type { Response } from 'express';
 import * as PDFDocument from 'pdfkit';
 import { stringify } from 'csv-stringify/sync';
 import { format } from 'date-fns';

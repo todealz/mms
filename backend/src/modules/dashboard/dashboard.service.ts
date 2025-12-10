@@ -60,7 +60,7 @@ export class DashboardService {
     }
 
     async getChartData() {
-        const months = [];
+        const months: { month: string; count: number }[] = [];
         const today = new Date();
 
         // Get data for the last 6 months
