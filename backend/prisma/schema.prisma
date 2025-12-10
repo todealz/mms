@@ -1,0 +1,133 @@
+// Prisma schema for Maintenance Management System (MMS)
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User/Technician model - combines both user types
+model User {
+  id           String      @id @default(uuid())
+  name         String
+  email        String      @unique
+  phone        String?
+  role         Role        @default(TECHNICIAN)
+  specialties  String[]    // Array of specialties
+  availability Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  
+  // Relations
+  workOrders   WorkOrder[] @relation("AssignedTechnician")
+}
+
+// Asset model - equipment/machines to maintain
+model Asset {
+  id           String      @id @default(uuid())
+  name         String
+  location     String
+  serialNumber String      @unique
+  purchaseDate DateTime?
+  supplier     String?
+  status       AssetStatus @default(OPERATIONAL)
+  imageUrl     String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  
+  // Relations
+  workOrders   WorkOrder[]
+  pmSchedules  PreventiveMaintenance[]
+  attachments  Attachment[]
+}
+
+// Work Order model - corrective maintenance requests
+model WorkOrder {
+  id           String     @id @default(uuid())
+  title        String
+  description  String?
+  priority     Priority   @default(MEDIUM)
+  status       WOStatus   @default(NEW)
+  dueDate      DateTime?
+  completedAt  DateTime?
+  cost         Float?     // Maintenance cost for reporting
+  downtime     Int?       // Downtime in minutes for reporting
+  images       String[]   // Array of image URLs
+  pmId         String?    // Reference if generated from PM schedule
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  
+  // Relations
+  assetId      String?
+  asset        Asset?     @relation(fields: [assetId], references: [id])
+  technicianId String?
+  technician   User?      @relation("AssignedTechnician", fields: [technicianId], references: [id])
+}
+
+// Preventive Maintenance schedule model
+model PreventiveMaintenance {
+  id            String    @id @default(uuid())
+  title         String
+  description   String?
+  frequency     Frequency
+  nextDueDate   DateTime
+  lastCompleted DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  assetId       String
+  asset         Asset     @relation(fields: [assetId], references: [id])
+}
+
+// Attachment model - files attached to assets
+model Attachment {
+  id        String   @id @default(uuid())
+  filename  String
+  url       String
+  fileType  String?  // MIME type
+  fileSize  Int?     // Size in bytes
+  createdAt DateTime @default(now())
+  
+  // Relations
+  assetId   String
+  asset     Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+}
+
+// Enums
+enum Role {
+  ADMIN
+  TECHNICIAN
+  VIEWER
+}
+
+enum AssetStatus {
+  OPERATIONAL
+  UNDER_MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum WOStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  VERIFIED
+}
+
+enum Frequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
