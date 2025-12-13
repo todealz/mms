@@ -11,18 +11,19 @@ services:
           property: connectionString
       - key: FRONTEND_URL
         fromService:
-          type: static
+          type: web
           name: mms-frontend
           property: url
     plan: free
     region: ohio
 
   # Frontend Service (Static Site)
-  - type: static
+  - type: web
     name: mms-frontend
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
-    publishDir: dist
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         fromService:
