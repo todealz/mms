@@ -31,7 +31,6 @@ services:
           name: mms-backend
           property: host
     plan: free
-    region: ohio
 
 databases:
   - name: mms-db
