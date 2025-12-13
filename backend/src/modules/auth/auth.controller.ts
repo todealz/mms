@@ -1,18 +1,18 @@
 import { Controller, Get, Post, Body } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse, ApiBody } from '@nestjs/swagger';
 
 /**
- * AUTH CONTROLLER - CURRENTLY DISABLED
+ * AUTH CONTROLLER - CURRENTLY DISABLED (Development Mode)
  * 
  * This controller handles authentication endpoints.
- * All endpoints currently return mock data / bypass auth.
+ * All endpoints currently bypass authentication for development purposes.
  * 
  * To re-enable authentication:
- * 1. Implement proper JWT token generation
+ * 1. Implement proper JWT token generation in AuthService
  * 2. Add password hashing and validation
- * 3. Remove mock responses
+ * 3. Uncomment the guards in main.ts
  */
-@ApiTags('Auth')
+@ApiTags('🔐 Auth')
 @Controller('auth')
 export class AuthController {
     /**
@@ -20,8 +20,31 @@ export class AuthController {
      * Always returns a mock successful response
      */
     @Post('login')
-    @ApiOperation({ summary: 'Login (Currently bypassed - returns default admin)' })
-    @ApiResponse({ status: 200, description: 'Returns mock admin user' })
+    @ApiOperation({
+        summary: '🚧 Login to the system (DISABLED - Development Mode)',
+        description: `
+**⚠️ This endpoint is currently bypassed for development.**
+
+When enabled, this endpoint authenticates a user and returns a JWT token.
+Currently, it always returns a mock admin user without validating credentials.
+
+**Normal behavior (when enabled):**
+- Validates email and password
+- Returns a JWT token for subsequent requests
+- Sets user session
+        `
+    })
+    @ApiBody({
+        schema: {
+            type: 'object',
+            properties: {
+                email: { type: 'string', example: 'admin@example.com', description: 'User email address' },
+                password: { type: 'string', example: 'password123', description: 'User password' },
+            },
+            required: ['email', 'password'],
+        },
+    })
+    @ApiResponse({ status: 200, description: 'Returns mock admin user (auth disabled)' })
     async login(@Body() body: { email: string; password: string }) {
         // ============================================
         // AUTH DISABLED - Return mock admin user
@@ -37,17 +60,6 @@ export class AuthController {
             },
             token: 'mock-jwt-token-auth-disabled',
         };
-
-        // ============================================
-        // UNCOMMENT BELOW TO RE-ENABLE AUTH
-        // ============================================
-        /*
-        const user = await this.authService.validateUser(body.email, body.password);
-        if (!user) {
-          throw new UnauthorizedException('Invalid credentials');
-        }
-        return this.authService.login(user);
-        */
     }
 
     /**
@@ -55,7 +67,16 @@ export class AuthController {
      * Always returns the default admin user
      */
     @Get('me')
-    @ApiOperation({ summary: 'Get current user (Returns default admin)' })
+    @ApiOperation({
+        summary: '🚧 Get current logged-in user (DISABLED - Development Mode)',
+        description: `
+**⚠️ This endpoint is currently bypassed for development.**
+
+Returns the currently authenticated user's profile.
+When auth is disabled, it always returns the default admin user.
+        `
+    })
+    @ApiResponse({ status: 200, description: 'Returns current user profile' })
     getCurrentUser() {
         return {
             id: 'temp-admin-id',
@@ -70,7 +91,15 @@ export class AuthController {
      * Just returns success
      */
     @Post('logout')
-    @ApiOperation({ summary: 'Logout (No-op when auth is disabled)' })
+    @ApiOperation({
+        summary: '🚧 Logout from the system (DISABLED - Development Mode)',
+        description: `
+**⚠️ This endpoint is a no-op when auth is disabled.**
+
+When enabled, this endpoint invalidates the user's session and JWT token.
+        `
+    })
+    @ApiResponse({ status: 200, description: 'Logout successful' })
     logout() {
         return {
             success: true,
