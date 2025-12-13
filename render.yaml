@@ -13,7 +13,7 @@ services:
         fromService:
           type: web
           name: mms-frontend
-          property: url
+          property: host
     plan: free
     region: ohio
 
@@ -29,7 +29,7 @@ services:
         fromService:
           type: web
           name: mms-backend
-          property: url
+          property: host
     plan: free
     region: ohio
 
