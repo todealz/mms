@@ -13,14 +13,14 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/
 import { PreventiveMaintenanceService } from './preventive-maintenance.service';
 import { CreatePMDto, UpdatePMDto, CalendarQueryDto } from './dto/pm.dto';
 
-@ApiTags('📅 Preventive Maintenance')
+@ApiTags('Preventive Maintenance')
 @Controller('preventive-maintenance')
 export class PreventiveMaintenanceController {
     constructor(private readonly pmService: PreventiveMaintenanceService) { }
 
     @Post()
     @ApiOperation({
-        summary: 'Create a new scheduled maintenance task',
+        summary: 'Schedule recurring maintenance',
         description: `
 Set up a recurring preventive maintenance schedule for an asset.
 
@@ -43,7 +43,7 @@ When the due date arrives, use the "Generate" endpoint to automatically create w
 
     @Get()
     @ApiOperation({
-        summary: 'View all scheduled maintenance tasks',
+        summary: 'See all schedules',
         description: `
 Get a list of all preventive maintenance schedules including:
 - Active and inactive schedules
@@ -57,18 +57,9 @@ Get a list of all preventive maintenance schedules including:
 
     @Get('calendar')
     @ApiOperation({
-        summary: 'View scheduled maintenance on a calendar',
+        summary: 'View calendar',
         description: `
 Get scheduled maintenance tasks formatted for calendar display.
-
-**Use this for:**
-- Monthly planning views
-- Scheduling technician workloads
-- Identifying busy maintenance periods
-
-**Optional filters:**
-- Start date
-- End date
         `
     })
     @ApiQuery({ name: 'startDate', required: false, description: 'Start of date range (YYYY-MM-DD)' })
@@ -79,7 +70,7 @@ Get scheduled maintenance tasks formatted for calendar display.
 
     @Post('generate')
     @ApiOperation({
-        summary: '⚙️ System: Auto-generate work orders for due maintenance',
+        summary: 'Manual trigger: Create scheduled jobs now',
         description: `
 **🔧 Advanced / Automated Process**
 
@@ -93,9 +84,6 @@ This endpoint checks all preventive maintenance schedules and automatically crea
 **When to use:**
 - Run daily (manually or via cron job) to generate due work orders
 - Run after adding new schedules to catch up on any overdue items
-
-**Example usage:**
-Schedule a daily job to call this endpoint at midnight.
         `
     })
     @ApiResponse({ status: 201, description: 'Work orders generated for due PM schedules' })
@@ -105,7 +93,7 @@ Schedule a daily job to call this endpoint at midnight.
 
     @Get(':id')
     @ApiOperation({
-        summary: 'View details of a specific maintenance schedule',
+        summary: 'View schedule details',
         description: `
 Get full details of a preventive maintenance schedule including:
 - Schedule configuration
@@ -123,7 +111,7 @@ Get full details of a preventive maintenance schedule including:
 
     @Patch(':id')
     @ApiOperation({
-        summary: 'Update a maintenance schedule',
+        summary: 'Edit schedule',
         description: `
 Modify an existing preventive maintenance schedule.
 
@@ -131,7 +119,6 @@ Modify an existing preventive maintenance schedule.
 - Change the frequency (e.g., monthly to quarterly)
 - Update the next due date
 - Pause/resume (change active status)
-- Edit the title or description
         `
     })
     @ApiParam({ name: 'id', description: 'PM Schedule ID (UUID format)' })
@@ -146,7 +133,7 @@ Modify an existing preventive maintenance schedule.
 
     @Delete(':id')
     @ApiOperation({
-        summary: 'Delete a maintenance schedule',
+        summary: 'Delete schedule',
         description: `
 Permanently remove a preventive maintenance schedule.
 

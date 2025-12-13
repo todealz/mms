@@ -33,91 +33,79 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('Maintenance Management System (MMS)')
     .setDescription(`
-# 🛠️ MMS API - Maintenance Management System
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+  <h2 style="margin-top: 0; color: #2c3e50;">🚀 Visual Quick Start Dashboard</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+    
+    <!-- Create Work Order -->
+    <a href="#/Daily Operations/WorkOrdersController_create" style="text-decoration: none; color: inherit;">
+      <div style="background: white; padding: 15px; border-left: 5px solid #28a745; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s;">
+        <div style="font-weight: bold; font-size: 1.1em; color: #28a745;">🛠 Create Work Order</div>
+        <div style="font-size: 0.8em; color: #666; margin: 5px 0;">POST /api/work-orders</div>
+        <div style="font-size: 0.9em; color: #333;">"Use this to report a new maintenance problem."</div>
+      </div>
+    </a>
 
-Welcome to the MMS API! This system helps you manage maintenance operations for your equipment and facilities.
+    <!-- View All Work Orders -->
+    <a href="#/Daily Operations/WorkOrdersController_findAll" style="text-decoration: none; color: inherit;">
+      <div style="background: white; padding: 15px; border-left: 5px solid #007bff; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <div style="font-weight: bold; font-size: 1.1em; color: #007bff;">📋 View All Work Orders</div>
+        <div style="font-size: 0.8em; color: #666; margin: 5px 0;">GET /api/work-orders</div>
+        <div style="font-size: 0.9em; color: #333;">"See all maintenance requests and track their progress."</div>
+      </div>
+    </a>
 
----
+    <!-- Manage Assets -->
+    <a href="#/Asset & Equipment Management/AssetsController_findAll" style="text-decoration: none; color: inherit;">
+      <div style="background: white; padding: 15px; border-left: 5px solid #ffc107; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <div style="font-weight: bold; font-size: 1.1em; color: #ffc107;">🧰 Manage Assets</div>
+        <div style="font-size: 0.8em; color: #666; margin: 5px 0;">GET /api/assets</div>
+        <div style="font-size: 0.9em; color: #333;">"Register new equipment or update existing inventory."</div>
+      </div>
+    </a>
 
-## 🚀 Quick Start Guide
+    <!-- Manage Technicians -->
+    <a href="#/Administration/TechniciansController_findAll" style="text-decoration: none; color: inherit;">
+      <div style="background: white; padding: 15px; border-left: 5px solid #17a2b8; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <div style="font-weight: bold; font-size: 1.1em; color: #17a2b8;">👷 Manage Technicians</div>
+        <div style="font-size: 0.8em; color: #666; margin: 5px 0;">GET /api/technicians</div>
+        <div style="font-size: 0.9em; color: #333;">"Add or update maintenance staff details."</div>
+      </div>
+    </a>
 
-Follow these steps to get started with the API:
+  </div>
+</div>
 
-| Step | Action | Endpoint |
-|------|--------|----------|
-| **1** | Create a Technician | \`POST /api/technicians\` |
-| **2** | Add an Asset (equipment) | \`POST /api/assets\` |
-| **3** | Create a Work Order | \`POST /api/work-orders\` |
-| **4** | Assign Technician to Work Order | \`PATCH /api/work-orders/{id}\` |
-| **5** | Update Work Order Status | \`PATCH /api/work-orders/{id}/status\` |
-| **6** | View Dashboard Statistics | \`GET /api/dashboard/stats\` |
-| **7** | Generate Reports | \`GET /api/reports/work-orders\` |
-
----
-
-## 📋 Main Features
-
-- **Work Orders** - Create and track corrective maintenance tasks
-- **Assets** - Manage your equipment and machinery inventory
-- **Technicians** - Organize your maintenance personnel
-- **Preventive Maintenance** - Schedule recurring maintenance tasks
-- **Dashboard** - View real-time statistics and charts
-- **Reports** - Export data in CSV, PDF, or JSON format
-
----
-
-## ⚠️ Authentication Status
-
-> **🔓 Authentication is currently DISABLED (Development Mode)**
-
-All endpoints are publicly accessible without login.
-A default admin user is automatically applied to all requests.
-
-*To enable authentication in production, see the Auth section documentation.*
-
----
-
-## 💡 Tips for Non-Technical Users
-
-- Click on any endpoint section below to expand it
-- Use the "Try it out" button to test endpoints directly
-- Required fields are marked with a red asterisk (*)
-- Hovering over fields shows their descriptions
+<div style="margin-top: 20px;">
+  <p><strong>👋 Welcome!</strong> Select a task above or browse the sections below.</p>
+</div>
     `)
     .setVersion('1.0')
-    .setContact('MMS Support', '', 'support@mms.local')
     // Tags ordered by typical user workflow
-    .addTag('🔐 Auth', 'Authentication endpoints (Currently DISABLED - Development Mode)')
-    .addTag('👷 Technicians', 'Manage maintenance personnel - Create, update, and organize your technicians')
-    .addTag('🏭 Assets', 'Manage equipment and machinery - Track your assets and their maintenance history')
-    .addTag('📋 Work Orders', 'Corrective maintenance tasks - Create, assign, and track repair requests')
-    .addTag('📅 Preventive Maintenance', 'Scheduled maintenance - Set up recurring maintenance tasks')
-    .addTag('📊 Dashboard', 'Overview statistics - View charts, counts, and recent activity')
-    .addTag('📈 Reports', 'Data export and analytics - Download reports in CSV, PDF, or JSON format')
-    // Commented: Add when auth is enabled
-    // .addBearerAuth()
+    .addTag('Daily Operations', 'Core day-to-day maintenance tasks')
+    .addTag('Asset & Equipment Management', 'Inventory and equipment tracking')
+    .addTag('Preventive Maintenance', 'Scheduled recurring tasks')
+    .addTag('Monitoring & Reports', 'Statistics and analytics')
+    .addTag('Administration', 'System and staff management')
+    .addTag('Authentication', 'Login and session management (Advanced)')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document, {
-    customSiteTitle: 'MMS API - Maintenance Management System',
+    customSiteTitle: 'MMS - Maintenance Manager System',
     customfavIcon: 'https://nestjs.com/img/logo_text.svg',
     customCss: `
       .swagger-ui .topbar { display: none }
-      .swagger-ui .info { margin: 30px 0 }
-      .swagger-ui .info .title { font-size: 2.5em; }
-      .swagger-ui .info .description { font-size: 1.1em; line-height: 1.6; }
-      .swagger-ui .info table { margin: 20px 0; }
-      .swagger-ui .info th, .swagger-ui .info td { padding: 8px 16px; }
-      .swagger-ui .opblock-tag { font-size: 1.2em; }
+      .swagger-ui .info { margin: 20px 0; }
+      .swagger-ui .opblock-summary-description { font-weight: bold; color: #444; }
     `,
     swaggerOptions: {
-      docExpansion: 'none', // Collapse all sections by default
-      filter: true, // Enable search/filter
-      showRequestDuration: true, // Show request duration
+      docExpansion: 'none',
+      defaultModelsExpandDepth: -1, // Hide schemas by default
+      filter: true,
+      showRequestDuration: true,
       persistAuthorization: true,
-      tagsSorter: 'alpha', // Sort tags alphabetically (but they're already ordered with emojis)
-      operationsSorter: 'alpha', // Sort operations alphabetically
+      operationsSorter: 'alpha',
     },
   });
 

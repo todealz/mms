@@ -12,7 +12,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiBody } from '@nestjs/swagger';
  * 2. Add password hashing and validation
  * 3. Uncomment the guards in main.ts
  */
-@ApiTags('🔐 Auth')
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
     /**

@@ -3,31 +3,31 @@ import { IsString, IsOptional, IsEnum, IsDateString, IsArray, IsUUID } from 'cla
 import { Priority, WOStatus } from '@prisma/client';
 
 export class CreateWorkOrderDto {
-    @ApiProperty({ description: 'Title of the work order' })
+    @ApiProperty({ description: 'Title of the work order', example: 'Pump #3 making grinding noise' })
     @IsString()
     title: string;
 
-    @ApiPropertyOptional({ description: 'Detailed description' })
+    @ApiPropertyOptional({ description: 'Detailed description', example: 'Observed loud noise during operation. Possible bearing failure.' })
     @IsOptional()
     @IsString()
     description?: string;
 
-    @ApiPropertyOptional({ enum: Priority, default: Priority.MEDIUM })
+    @ApiPropertyOptional({ enum: Priority, default: Priority.MEDIUM, example: Priority.HIGH })
     @IsOptional()
     @IsEnum(Priority)
     priority?: Priority;
 
-    @ApiPropertyOptional({ description: 'Due date for completion' })
+    @ApiPropertyOptional({ description: 'Due date for completion', example: '2025-12-20T10:00:00Z' })
     @IsOptional()
     @IsDateString()
     dueDate?: string;
 
-    @ApiPropertyOptional({ description: 'Asset ID' })
+    @ApiPropertyOptional({ description: 'Asset ID', example: '123e4567-e89b-12d3-a456-426614174000' })
     @IsOptional()
     @IsUUID()
     assetId?: string;
 
-    @ApiPropertyOptional({ description: 'Assigned technician ID' })
+    @ApiPropertyOptional({ description: 'Assigned technician ID', example: '987fcdeb-51a2-43d7-9012-345678901234' })
     @IsOptional()
     @IsUUID()
     technicianId?: string;

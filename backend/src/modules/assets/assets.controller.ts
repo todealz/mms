@@ -19,14 +19,14 @@ import { v4 as uuidv4 } from 'uuid';
 import { AssetsService } from './assets.service';
 import { CreateAssetDto, UpdateAssetDto, AssetQueryDto } from './dto/asset.dto';
 
-@ApiTags('🏭 Assets')
+@ApiTags('Asset & Equipment Management')
 @Controller('assets')
 export class AssetsController {
     constructor(private readonly assetsService: AssetsService) { }
 
     @Post()
     @ApiOperation({
-        summary: 'Add a new asset (equipment/machinery) to the inventory',
+        summary: 'Register new equipment',
         description: `
 Register a new piece of equipment or machinery in the system.
 
@@ -46,7 +46,7 @@ Register a new piece of equipment or machinery in the system.
 
     @Get()
     @ApiOperation({
-        summary: 'View all assets in the inventory',
+        summary: 'View equipment inventory',
         description: `
 Get a list of all equipment and machinery in the system.
 
@@ -63,7 +63,7 @@ Get a list of all equipment and machinery in the system.
 
     @Get(':id')
     @ApiOperation({
-        summary: 'View details of a specific asset',
+        summary: 'See equipment details',
         description: `
 Get detailed information about a single asset including:
 - Basic information (name, location, serial number)
@@ -80,7 +80,7 @@ Get detailed information about a single asset including:
 
     @Patch(':id')
     @ApiOperation({
-        summary: 'Update an asset\'s information',
+        summary: 'Update equipment info',
         description: `
 Modify an existing asset's details.
 
@@ -102,7 +102,7 @@ Modify an existing asset's details.
 
     @Delete(':id')
     @ApiOperation({
-        summary: 'Remove an asset from the inventory',
+        summary: 'Decommission equipment (Delete)',
         description: `
 Permanently delete an asset from the system.
 
@@ -118,7 +118,7 @@ Permanently delete an asset from the system.
 
     @Post(':id/upload')
     @ApiOperation({
-        summary: 'Upload a document or image for an asset',
+        summary: 'Upload manuals/photos',
         description: `
 Attach a file (document, image, manual, etc.) to an asset.
 
@@ -172,7 +172,7 @@ Attach a file (document, image, manual, etc.) to an asset.
 
     @Delete('attachments/:attachmentId')
     @ApiOperation({
-        summary: 'Delete an attached document from an asset',
+        summary: 'Remove file',
         description: `
 Remove a file attachment from an asset.
 

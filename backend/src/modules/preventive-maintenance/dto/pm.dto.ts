@@ -3,28 +3,28 @@ import { IsString, IsOptional, IsEnum, IsDateString, IsUUID, IsBoolean } from 'c
 import { Frequency } from '@prisma/client';
 
 export class CreatePMDto {
-    @ApiProperty({ description: 'PM schedule title' })
+    @ApiProperty({ description: 'PM schedule title', example: 'Weekly Safety Inspection - Conveyor Belt A' })
     @IsString()
     title: string;
 
-    @ApiPropertyOptional({ description: 'Description' })
+    @ApiPropertyOptional({ description: 'Description', example: 'Check emergency stops, guard rails, and belt tension.' })
     @IsOptional()
     @IsString()
     description?: string;
 
-    @ApiProperty({ description: 'Asset ID for this PM schedule' })
+    @ApiProperty({ description: 'Asset ID for this PM schedule', example: '123e4567-e89b-12d3-a456-426614174000' })
     @IsUUID()
     assetId: string;
 
-    @ApiProperty({ enum: Frequency, description: 'Maintenance frequency' })
+    @ApiProperty({ enum: Frequency, description: 'Maintenance frequency', example: Frequency.WEEKLY })
     @IsEnum(Frequency)
     frequency: Frequency;
 
-    @ApiProperty({ description: 'Next due date' })
+    @ApiProperty({ description: 'Next due date', example: '2023-12-25T09:00:00Z' })
     @IsDateString()
     nextDueDate: string;
 
-    @ApiPropertyOptional({ description: 'Is schedule active', default: true })
+    @ApiPropertyOptional({ description: 'Is schedule active', default: true, example: true })
     @IsOptional()
     @IsBoolean()
     isActive?: boolean;

@@ -13,6 +13,7 @@ import { PreventiveMaintenanceModule } from './modules/preventive-maintenance/pr
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -34,7 +35,7 @@ import { AuthModule } from './modules/auth/auth.module';
     PreventiveMaintenanceModule,
     ReportsModule,
   ],
-  controllers: [],
+  controllers: [AppController],
   providers: [],
 })
 export class AppModule { }

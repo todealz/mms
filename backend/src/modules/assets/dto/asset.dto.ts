@@ -3,34 +3,34 @@ import { IsString, IsOptional, IsEnum, IsDateString } from 'class-validator';
 import { AssetStatus } from '@prisma/client';
 
 export class CreateAssetDto {
-    @ApiProperty({ description: 'Asset name' })
+    @ApiProperty({ description: 'Asset name', example: 'Centrifugal Pump #3' })
     @IsString()
     name: string;
 
-    @ApiProperty({ description: 'Asset location' })
+    @ApiProperty({ description: 'Asset location', example: 'Building B, Floor 2, Room 204' })
     @IsString()
     location: string;
 
-    @ApiProperty({ description: 'Serial number (unique)' })
+    @ApiProperty({ description: 'Serial number (unique)', example: 'CP-2023-X89' })
     @IsString()
     serialNumber: string;
 
-    @ApiPropertyOptional({ description: 'Purchase date' })
+    @ApiPropertyOptional({ description: 'Purchase date', example: '2023-05-15' })
     @IsOptional()
     @IsDateString()
     purchaseDate?: string;
 
-    @ApiPropertyOptional({ description: 'Supplier name' })
+    @ApiPropertyOptional({ description: 'Supplier name', example: 'Industrial Machinery Corp' })
     @IsOptional()
     @IsString()
     supplier?: string;
 
-    @ApiPropertyOptional({ enum: AssetStatus, default: AssetStatus.OPERATIONAL })
+    @ApiPropertyOptional({ enum: AssetStatus, default: AssetStatus.OPERATIONAL, example: AssetStatus.OPERATIONAL })
     @IsOptional()
     @IsEnum(AssetStatus)
     status?: AssetStatus;
 
-    @ApiPropertyOptional({ description: 'Image URL' })
+    @ApiPropertyOptional({ description: 'Image URL', example: 'https://example.com/assets/pump3.jpg' })
     @IsOptional()
     @IsString()
     imageUrl?: string;

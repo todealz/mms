@@ -13,14 +13,14 @@ import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from '@nestjs/
 import { TechniciansService } from './technicians.service';
 import { CreateTechnicianDto, UpdateTechnicianDto, TechnicianQueryDto } from './dto/technician.dto';
 
-@ApiTags('👷 Technicians')
+@ApiTags('Administration')
 @Controller('technicians')
 export class TechniciansController {
     constructor(private readonly techniciansService: TechniciansService) { }
 
     @Post()
     @ApiOperation({
-        summary: 'Add a new technician to the system',
+        summary: 'Add new technician',
         description: `
 Create a new maintenance technician profile.
 
@@ -39,7 +39,7 @@ Create a new maintenance technician profile.
 
     @Get()
     @ApiOperation({
-        summary: 'View all technicians',
+        summary: 'View all staff',
         description: `
 Get a list of all technicians in the system.
 
@@ -58,7 +58,7 @@ Get a list of all technicians in the system.
 
     @Get('available')
     @ApiOperation({
-        summary: 'Get technicians available for assignment',
+        summary: 'See who is available',
         description: `
 Get a list of technicians who are currently available to be assigned to work orders.
 
@@ -72,7 +72,7 @@ Get a list of technicians who are currently available to be assigned to work ord
 
     @Get(':id')
     @ApiOperation({
-        summary: 'View a specific technician\'s profile',
+        summary: 'View technician profile',
         description: `
 Get detailed information about a single technician including their work order history.
         `
@@ -86,7 +86,7 @@ Get detailed information about a single technician including their work order hi
 
     @Patch(':id')
     @ApiOperation({
-        summary: 'Update a technician\'s information',
+        summary: 'Update staff details',
         description: `
 Modify an existing technician's profile.
 
@@ -108,7 +108,7 @@ Modify an existing technician's profile.
 
     @Delete(':id')
     @ApiOperation({
-        summary: 'Remove a technician from the system',
+        summary: 'Remove technician',
         description: `
 Permanently delete a technician's profile.
 

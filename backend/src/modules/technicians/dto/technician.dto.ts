@@ -3,31 +3,31 @@ import { IsString, IsOptional, IsEmail, IsArray, IsBoolean, IsEnum } from 'class
 import { Role } from '@prisma/client';
 
 export class CreateTechnicianDto {
-    @ApiProperty({ description: 'Technician name' })
+    @ApiProperty({ description: 'Technician name', example: 'Alex Roberts' })
     @IsString()
     name: string;
 
-    @ApiProperty({ description: 'Email address' })
+    @ApiProperty({ description: 'Email address', example: 'alex.roberts@company.com' })
     @IsEmail()
     email: string;
 
-    @ApiPropertyOptional({ description: 'Phone number' })
+    @ApiPropertyOptional({ description: 'Phone number', example: '+1-555-0123' })
     @IsOptional()
     @IsString()
     phone?: string;
 
-    @ApiPropertyOptional({ description: 'List of specialties' })
+    @ApiPropertyOptional({ description: 'List of specialties', example: ['Electrical', 'HVAC'] })
     @IsOptional()
     @IsArray()
     @IsString({ each: true })
     specialties?: string[];
 
-    @ApiPropertyOptional({ description: 'Availability status', default: true })
+    @ApiPropertyOptional({ description: 'Availability status', default: true, example: true })
     @IsOptional()
     @IsBoolean()
     availability?: boolean;
 
-    @ApiPropertyOptional({ enum: Role, default: Role.TECHNICIAN })
+    @ApiPropertyOptional({ enum: Role, default: Role.TECHNICIAN, example: Role.TECHNICIAN })
     @IsOptional()
     @IsEnum(Role)
     role?: Role;

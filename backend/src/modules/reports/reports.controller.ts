@@ -4,14 +4,14 @@ import type { Response } from 'express';
 import { ReportsService } from './reports.service';
 import { format } from 'date-fns';
 
-@ApiTags('📈 Reports')
+@ApiTags('Monitoring & Reports')
 @Controller('reports')
 export class ReportsController {
     constructor(private readonly reportsService: ReportsService) { }
 
     @Get('work-orders')
     @ApiOperation({
-        summary: 'Export work orders report (JSON, CSV, or PDF)',
+        summary: 'Export report (PDF/CSV/JSON)',
         description: `
 Generate a complete report of all work orders.
 
@@ -58,7 +58,7 @@ Generate a complete report of all work orders.
 
     @Get('maintenance-cost')
     @ApiOperation({
-        summary: 'View maintenance costs per asset',
+        summary: 'See money spent on maintenance',
         description: `
 Get a breakdown of maintenance costs grouped by asset.
 
@@ -80,7 +80,7 @@ Get a breakdown of maintenance costs grouped by asset.
 
     @Get('downtime')
     @ApiOperation({
-        summary: 'View equipment downtime summary',
+        summary: 'See equipment downtime',
         description: `
 Get a summary of equipment downtime across the system.
 

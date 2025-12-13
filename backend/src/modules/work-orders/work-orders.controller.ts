@@ -18,14 +18,14 @@ import {
     WorkOrderQueryDto,
 } from './dto/work-order.dto';
 
-@ApiTags('📋 Work Orders')
+@ApiTags('Daily Operations')
 @Controller('work-orders')
 export class WorkOrdersController {
     constructor(private readonly workOrdersService: WorkOrdersService) { }
 
     @Post()
     @ApiOperation({
-        summary: 'Create a new work order (maintenance request)',
+        summary: 'Report a new maintenance problem',
         description: `
 Create a corrective maintenance work order for an asset.
 
@@ -49,7 +49,7 @@ Create a corrective maintenance work order for an asset.
 
     @Get()
     @ApiOperation({
-        summary: 'View all work orders',
+        summary: 'See all maintenance requests and track their progress',
         description: `
 Get a list of all work orders with filtering and pagination.
 
@@ -74,7 +74,7 @@ Get a list of all work orders with filtering and pagination.
 
     @Get('recent')
     @ApiOperation({
-        summary: 'Get the most recent work orders',
+        summary: 'See recent issues',
         description: `
 Quick view of recently created corrective work orders.
 
@@ -88,7 +88,7 @@ Quick view of recently created corrective work orders.
 
     @Get(':id')
     @ApiOperation({
-        summary: 'View details of a specific work order',
+        summary: 'View full details of a request',
         description: `
 Get full details of a work order including:
 - Problem description
@@ -107,7 +107,7 @@ Get full details of a work order including:
 
     @Patch(':id')
     @ApiOperation({
-        summary: 'Update a work order\'s details',
+        summary: 'Update request details',
         description: `
 Modify an existing work order.
 
@@ -130,7 +130,7 @@ Modify an existing work order.
 
     @Patch(':id/status')
     @ApiOperation({
-        summary: '⚙️ Advanced: Update work order status',
+        summary: 'Change job status (Start / Complete / Verify)',
         description: `
 Change the status of a work order following the defined workflow.
 
@@ -161,7 +161,7 @@ Change the status of a work order following the defined workflow.
 
     @Delete(':id')
     @ApiOperation({
-        summary: 'Delete a work order',
+        summary: 'Delete a request',
         description: `
 Permanently remove a work order from the system.
 
