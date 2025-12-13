@@ -1,0 +1,40 @@
+services:
+  # Backend Service (Docker)
+  - type: web
+    name: mms-backend
+    runtime: docker
+    rootDir: backend
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mms-db
+          property: connectionString
+      - key: FRONTEND_URL
+        fromService:
+          type: static
+          name: mms-frontend
+          property: url
+    plan: free
+    region: ohio
+
+  # Frontend Service (Static Site)
+  - type: static
+    name: mms-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: mms-backend
+          property: url
+    plan: free
+    region: ohio
+
+databases:
+  - name: mms-db
+    databaseName: mms
+    user: mms_user
+    plan: free
+    region: ohio
