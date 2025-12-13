@@ -1,18 +1,16 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './context/AuthContext';
 
-// Layout
-import Layout from './components/layout/Layout';
+// Layout - Mobile first
+import MobileLayout from './components/layout/MobileLayout';
 
-// Pages
-import Dashboard from './pages/Dashboard';
-import WorkOrdersList from './pages/WorkOrders';
-import AssetsList from './pages/Assets';
-import TechniciansList from './pages/Technicians';
-import PreventiveMaintenancePage from './pages/PreventiveMaintenance';
-import ReportsPage from './pages/Reports';
+// Mobile Pages
+import MobileDashboard from './pages/Dashboard/MobileDashboard';
+import MobileAssets from './pages/Assets/MobileAssets';
+import MobileWorkOrders from './pages/WorkOrders/MobileWorkOrders';
+import MobilePreventive from './pages/PreventiveMaintenance/MobilePreventive';
+import MobileTechnicians from './pages/Technicians/MobileTechnicians';
 import LoginPage from './pages/Login';
 
 // Create a client
@@ -34,30 +32,25 @@ function App() {
             {/* Login route - bypassed but kept */}
             <Route path="/login" element={<LoginPage />} />
 
-            {/* Main application routes with layout */}
-            <Route path="/" element={<Layout />}>
+            {/* Main application routes with mobile layout */}
+            <Route path="/" element={<MobileLayout />}>
               {/* Redirect root to dashboard */}
               <Route index element={<Navigate to="/dashboard" replace />} />
 
-              {/* Dashboard */}
-              <Route path="dashboard" element={<Dashboard />} />
+              {/* Accueil (Dashboard) */}
+              <Route path="dashboard" element={<MobileDashboard />} />
 
-              {/* Work Orders */}
-              <Route path="work-orders" element={<WorkOrdersList />} />
-              <Route path="work-orders/:id" element={<WorkOrdersList />} />
+              {/* Équipements (Assets) */}
+              <Route path="assets" element={<MobileAssets />} />
 
-              {/* Assets */}
-              <Route path="assets" element={<AssetsList />} />
-              <Route path="assets/:id" element={<AssetsList />} />
+              {/* Correctif (Work Orders) */}
+              <Route path="work-orders" element={<MobileWorkOrders />} />
 
-              {/* Technicians */}
-              <Route path="technicians" element={<TechniciansList />} />
+              {/* Préventif (Preventive Maintenance) */}
+              <Route path="preventive-maintenance" element={<MobilePreventive />} />
 
-              {/* Preventive Maintenance */}
-              <Route path="preventive-maintenance" element={<PreventiveMaintenancePage />} />
-
-              {/* Reports */}
-              <Route path="reports" element={<ReportsPage />} />
+              {/* Affectation (Technicians) */}
+              <Route path="technicians" element={<MobileTechnicians />} />
             </Route>
 
             {/* Catch all - redirect to dashboard */}
